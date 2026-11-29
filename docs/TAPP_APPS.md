@@ -4,7 +4,7 @@ Open Tapp Apps in the Grok Bot app. You describe the app. After you say yes, Tap
 
 Watch the explainer: [Tapp Apps explainer](media/tapp-apps-explainer.mp4) (1 minute 41 seconds).
 
-Use Tapp Apps for a new Laravel and Filament app that needs a login, an admin area, and screens that manage records. Change an existing client app in that client's repository, with a developer bot.
+Use Tapp Apps for a new Laravel and Filament app that needs a login, an admin area, and screens that manage records. Change an existing client app in that client's repository.
 
 ## Before you ask
 
@@ -49,11 +49,9 @@ The kit includes two panels. `/app` is where people sign in. `/admin` is for use
 
 ## Review the draft and ask for more
 
-Open the draft pull request and check that the screens match what you asked for. To change something, message Tapp Apps, Potato, or your own developer bot in the Grok Bot app. That bot opens another draft pull request.
+Open the draft pull request and check that the screens match what you asked for. To change something, message Tapp Apps in the Grok Bot app. Tapp Apps opens another draft pull request.
 
 Steve approves every merge and every deploy. The weekly auto-update is the exception. That workflow merges dependency updates when the checks pass.
-
-Send later work in an existing TappNetwork repository to Potato or to your own developer bot. Use Tapp Apps to design an app and start it.
 
 ## Run the app on your computer
 
@@ -89,20 +87,6 @@ The default admin email is `admin@dev.com`. To choose the email and password, se
 Sign in at `/app/login`. Open `/admin` for the admin panel. Only a user with the Admin role can open `/admin`. Run `composer test` to confirm the install.
 
 For Nightwatch, queues, and other local setup, see the [post-install checklist](POST_INSTALL.md). To host the app on Laravel Cloud, follow [Deploy the starter kit on Laravel Cloud](LARAVEL_CLOUD.md).
-
-## Set up your own developer bot
-
-Tapp Apps, Potato, or your own developer bot can build screens in a Tapp app. Your own bot should run in poteto-mode.
-
-To create one in the Grok Bot app, ask dr eggnog to design it, or follow this checklist from the Tapp Apps starter kit pack:
-
-1. Create a new bot and scope it to engineering work in TappNetwork repositories.
-2. Turn on the pstack skills and have the bot always work in poteto-mode.
-3. Have it run `laravel-boost-preflight` before it writes Laravel code.
-4. Send repository work through cloud agents and draft pull requests only.
-5. Tell it never to merge or deploy without your yes.
-6. Have it hand pull request reviews to Second Look.
-7. Connect GitHub so it can read TappNetwork repositories and pull requests.
 
 ## Rules
 

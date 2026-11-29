@@ -2,13 +2,13 @@
 
 Follow these steps to install an app from this kit and work on it in Claude Code. Claude Code is the terminal and IDE agent.
 
-The commands below come from this repository, the [TappAiPlugins README](https://github.com/TappNetwork/TappAiPlugins), and [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp). When this page and the repository disagree, follow the repository.
+The commands below come from this repository and [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp). When this page and the repository disagree, follow the repository.
 
 ## What you need
 
 - PHP 8.5 or newer, Composer, Bun, and a coverage driver such as Xdebug. Laravel Herd provides PHP and Composer on a Mac.
 - Claude Code, installed and signed in.
-- Access to the TappNetwork GitHub organization. You need it for Tapp's private skills, and for repositories that Tapp Apps creates.
+- Access to the TappNetwork GitHub organization, for repositories that Tapp Apps creates.
 
 ## 1. Get a project
 
@@ -118,21 +118,7 @@ claude mcp add --scope local --transport http app <url> \
 
 Replace `<url>` with the server URL. Replace `<token>` with the token you copied. The name `app` is only the label Claude Code uses for this server. You can pick another name. A token can call only the tools you checked.
 
-## 4. Install Tapp's shared skills
-
-Tapp's shared skills are in the private `TappNetwork/TappAiPlugins` marketplace. Run these commands in a terminal:
-
-```bash
-claude plugin marketplace add TappNetwork/TappAiPlugins
-claude plugin install tapp-skills@tapp-ai-plugins
-claude plugin install tapp-brain@tapp-ai-plugins
-claude plugin install tapp-clients@tapp-ai-plugins
-claude plugin install tapp-clickup-field-guide@tapp-ai-plugins
-```
-
-Installing these plugins in Claude Code does not install them for Claude.ai or Cowork. An organization admin adds `TappNetwork/TappAiPlugins` under **Organization settings**, then **Plugins**. That setting is separate from Claude Code.
-
-## 5. Deploy
+## 4. Deploy
 
 To host the app on Laravel Cloud, follow [Deploy the starter kit on Laravel Cloud](LARAVEL_CLOUD.md).
 
