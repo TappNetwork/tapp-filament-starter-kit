@@ -30,7 +30,9 @@ composer dev
 
 In [Laravel Herd](https://herd.laravel.com), create a new site, choose the starter kit **Custom...**, and enter `tapp/tapp-filament-starter-kit`.
 
-Or use Composer directly. `post-create-project-cmd` generates the app key, creates the SQLite file, migrates, and seeds. `composer setup` installs Bun dependencies, builds assets, migrates, and seeds. The first seed prints the local admin email and password in the terminal.
+The Laravel installer and Herd are the main ways to start an app. Both install the stable release. The installer generates the app key, creates the SQLite file, migrates, and seeds.
+
+You can also install the latest stable release from Packagist:
 
 ```bash
 composer create-project tapp/tapp-filament-starter-kit my-app
@@ -38,6 +40,8 @@ cd my-app
 composer setup
 composer dev
 ```
+
+`post-create-project-cmd` generates the app key, creates the SQLite file, migrates, and seeds. Copy the admin email and password from that output. `composer setup` installs Bun dependencies, builds assets, migrates, and seeds again. The second seed keeps the existing password and does not print it.
 
 Sign in at `/app/login` (register at `/app/register`). The default admin email is `admin@dev.com`. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding to choose them. Leave `ADMIN_PASSWORD` empty to generate a password. That password is printed once, in the seed output, when the admin user is created. The admin panel is at `/admin` and requires the Admin role. Set `FILAMENT_REGISTRATION=false` to disable self-registration. To set a new password, see [`docs/POST_INSTALL.md`](docs/POST_INSTALL.md).
 
@@ -72,7 +76,7 @@ This kit does not install a tool-call log. Model changes are already on the admi
 
 ## Post-install
 
-After install, see [`docs/POST_INSTALL.md`](docs/POST_INSTALL.md) for Nightwatch, queues, and optional Tapp setup. To deploy on Laravel Cloud, follow [`docs/LARAVEL_CLOUD.md`](docs/LARAVEL_CLOUD.md). Tapp Portal, private packages, and organization secrets are marked optional for Tapp teams. Filament Blueprint is not included. Licensed developers can add it with the steps in that doc.
+After install, see [`docs/POST_INSTALL.md`](docs/POST_INSTALL.md) for Nightwatch, queues, and optional Tapp setup. To deploy on Laravel Cloud, follow [`docs/LARAVEL_CLOUD.md`](docs/LARAVEL_CLOUD.md). To work in Claude Code, follow [`docs/CLAUDE_CODE.md`](docs/CLAUDE_CODE.md). To start an app with Tapp Apps, follow [`docs/TAPP_APPS.md`](docs/TAPP_APPS.md). Tapp Portal, private packages, and organization secrets are marked optional for Tapp teams. Filament Blueprint is not included. Licensed developers can add it with the steps in that doc.
 
 ## Tooling
 
