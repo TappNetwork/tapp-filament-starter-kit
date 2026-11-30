@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Concerns\AppliesBrandTheme;
 use App\Filament\Http\Middleware\RedirectToAppLogin;
 use App\Models\User;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -12,7 +13,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -28,9 +28,11 @@ use Tapp\FilamentMcp\FilamentMcpPlugin;
 
 final class AdminPanelProvider extends PanelProvider
 {
+    use AppliesBrandTheme;
+
     public function panel(Panel $panel): Panel
     {
-        return $panel
+        return $this->applyBrandTheme($panel)
             ->id('admin')
             ->plugin(
                 FilamentMcpPlugin::make()->canAccess(
@@ -38,9 +40,6 @@ final class AdminPanelProvider extends PanelProvider
                 ),
             )
             ->path('admin')
-            ->colors([
-                'primary' => Color::Amber,
-            ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
