@@ -6,7 +6,7 @@ An opinionated [Laravel](https://laravel.com) + [Filament](https://filamentphp.c
 
 ## What's Included
 
-- **[Filament v5](https://filamentphp.com)** — `app` panel for login, registration, password reset, email verification, and profile; `admin` panel for Users (roles, invite, impersonate)
+- **[Filament v5](https://filamentphp.com)** — `app` panel for login, registration, password reset, email verification, and profile; `admin` panel for Users (roles, invite, impersonate). Both panels use a Tapp theme driven by `resources/brand/brand.json`. See [`docs/BRAND.md`](docs/BRAND.md) to swap in a client's brand file.
 - **Tapp packages** — invite, footer, maillog, auth log, auditing (Spatie permission + media library included)
 - **MCP.** Admins create Sanctum tokens on the admin panel and connect an agent to a read-only server at `/mcp/app`
 - **Nightwatch** — exception tracking and monitoring (configure after install). Queues run on a Laravel Cloud managed queue in production.
